@@ -1,0 +1,26 @@
+<svg width="200" height="48" viewBox="0 0 220 48" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#bf1d2c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Shield icon -->
+  <g transform="translate(4, 4)">
+    <!-- Shield shape -->
+    <path d="M20 0 L40 8 L40 22 C40 32 30 40 20 40 C10 40 0 32 0 22 L0 8 Z" fill="none" stroke="#bf1d2c" stroke-width="2"/>
+    <!-- Stripes -->
+    <line x1="8" y1="14" x2="32" y2="14" stroke="white" stroke-width="1.5" opacity="0.4"/>
+    <line x1="6" y1="18" x2="34" y2="18" stroke="#bf1d2c" stroke-width="1.5" opacity="0.6"/>
+    <line x1="6" y1="22" x2="34" y2="22" stroke="white" stroke-width="1.5" opacity="0.4"/>
+    <!-- Star -->
+    <polygon points="20,6 21.5,10.5 26,10.5 22.5,13.5 24,18 20,15.5 16,18 17.5,13.5 14,10.5 18.5,10.5" fill="white" opacity="0.9"/>
+    <!-- Leaf at bottom -->
+    <path d="M20 24 C17 28 16 32 18 36 C19 33 20 30 20 28 C20 30 21 33 22 36 C24 32 23 28 20 24Z" fill="#2e7d32" opacity="0.7"/>
+  </g>
+  <!-- Text -->
+  <text x="52" y="22" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="18" fill="white" letter-spacing="0.5">VET</text>
+  <text x="90" y="22" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="18" fill="#bf1d2c" letter-spacing="0.5">PEST</text>
+  <text x="138" y="22" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="18" fill="white" letter-spacing="0.5">LAWN</text>
+  <text x="52" y="38" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="9" fill="#7a8ba8" letter-spacing="3">WEED &amp; PEST CONTROL</text>
+</svg>

@@ -12,18 +12,18 @@ interface CollageProps {
 
 const initialImages = [
   {
-    src: "https://images.unsplash.com/photo-1715552763038-4aa65c610ad7?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=800&auto=format&fit=crop",
-    alt: "Snake in Grass",
+    src: "https://images.unsplash.com/photo-1527837730880-e99d8cfe46a8?q=80&w=784&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    alt: "Lawn Treatment",
     id: 1,
   },
   {
-    src: "https://images.unsplash.com/photo-1675911584988-2c201e37088d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=800&auto=format&fit=crop",
-    alt: "House Exterior",
+    src: "https://images.unsplash.com/photo-1640095992664-156041499c5f?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    alt: "Pest Control",
     id: 2,
   },
   {
-    src: "https://images.unsplash.com/photo-1590062363712-8163a4325fe2?q=80&w=930&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=916&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=800&auto=format&fit=crop",
-    alt: "Outdoors",
+    src: "https://images.unsplash.com/photo-1731259240474-5370d9ca53ba?q=80&w=658&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    alt: "Healthy Landscape",
     id: 3,
   },
 ];
@@ -41,15 +41,10 @@ export function Collage({ scrollYProgress }: CollageProps) {
   };
 
   // Define transforms for the 3 positions (Front, Middle, Back)
-  // Position 0 (Front)
   const y0 = useTransform(scrollYProgress, [0, 1], [0, -200]);
   const r0 = useTransform(scrollYProgress, [0, 1], [-3, -15]);
-
-  // Position 1 (Middle)
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -50]);
   const r1 = useTransform(scrollYProgress, [0, 1], [3, 10]);
-
-  // Position 2 (Back)
   const y2 = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const r2 = useTransform(scrollYProgress, [0, 1], [-2, 5]);
 
@@ -63,8 +58,6 @@ export function Collage({ scrollYProgress }: CollageProps) {
     <div className="relative w-full max-w-md 2xl:max-w-xl aspect-[3/4] md:mr-12 perspective-1000">
       <AnimatePresence initial={false} mode="popLayout">
         {images.map((img, index) => {
-          // Only animate the first 3 images if we had more, but here we fixed 3.
-          // We map the visual position (index) to the predefined transforms.
           const transform = transforms[index] || transforms[2];
 
           return (
@@ -72,7 +65,7 @@ export function Collage({ scrollYProgress }: CollageProps) {
               key={img.id}
               layoutId={`collage-${img.id}`}
               onClick={() => {
-                if (index === 0) moveToEnd(0); // Only click top image to flip
+                if (index === 0) moveToEnd(0);
               }}
               style={{
                 y: transform.y,
@@ -88,15 +81,11 @@ export function Collage({ scrollYProgress }: CollageProps) {
                 damping: 30,
                 layout: { duration: 0.3 },
               }}
-              className={`absolute w-3/4 aspect-[3/4] bg-neutral-800 border-4 border-black/50 shadow-2xl overflow-hidden cursor-pointer will-change-transform
+              className={`absolute w-3/4 aspect-[3/4] bg-navy-800 border-4 border-navy-950/60 shadow-2xl overflow-hidden cursor-pointer will-change-transform
                 ${index === 0 ? "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hover:scale-[1.02]" : ""}
                 ${index === 1 ? "bottom-10 left-10 w-2/3 origin-bottom-left" : ""}
                 ${index === 2 ? "top-10 right-0 w-2/3 origin-bottom-right" : ""}
               `}
-              // Force position styles that might be overridden by class names if not handled carefully
-              // Actually, Framer Motion 'layout' handles position changes if we use Flex/Grid reordering,
-              // but here we are using absolute positioning.
-              // We need to animate the TOP/LEFT/RIGHT properties based on index.
               initial={false}
             >
               <motion.img
@@ -106,7 +95,7 @@ export function Collage({ scrollYProgress }: CollageProps) {
                 fetchPriority={index === 0 ? "high" : "auto"}
                 loading={index === 0 ? "eager" : "lazy"}
                 className={`w-full h-full object-cover transition-all duration-500 ${index === 0 ? "grayscale-0" : "grayscale opacity-60"}`}
-                layout // Animate image content adjustments
+                layout
               />
             </motion.div>
           );
@@ -116,7 +105,7 @@ export function Collage({ scrollYProgress }: CollageProps) {
       {/* Click hint */}
       <motion.div
         style={{ opacity: useTransform(scrollYProgress, [0, 0.2], [1, 0]) }}
-        className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-xs uppercase tracking-widest text-neutral-500 pointer-events-none"
+        className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-xs uppercase tracking-widest text-neutral-300 pointer-events-none"
       >
         Click to flip
       </motion.div>

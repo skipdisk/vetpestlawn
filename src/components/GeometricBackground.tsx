@@ -1,13 +1,14 @@
 export function GeometricBackground() {
   return (
     <>
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-neutral-950">
-        {/* 1. Subtle Ambient Gradient (Spotlight effect) */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neutral-900/40 via-black to-black opacity-60"></div>
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-navy-950">
+        {/* 1. Subtle Ambient Gradient — Navy with faint red/blue glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(30,58,110,0.25)_0%,_transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(191,29,44,0.1)_0%,_transparent_50%)]"></div>
       </div>
 
       {/* 2. Global Film Grain Texture (Overlay) */}
-      <div className="fixed inset-0 z-50 pointer-events-none opacity-[0.3] mix-blend-overlay">
+      <div className="fixed inset-0 z-50 pointer-events-none opacity-[0.2] mix-blend-overlay">
         {/* Static Noise for Mobile (Performance) */}
         <div
           className="block md:hidden w-full h-full bg-repeat"

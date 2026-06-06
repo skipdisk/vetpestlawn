@@ -5,25 +5,25 @@ const testimonials = [
   {
     name: "John D.",
     review:
-      "Jesse was incredibly fast and professional. He removed a rattlesnake from our porch in under 30 minutes. Highly recommend!",
+      "VetPestLawn completely eliminated our scorpion problem. Haven't seen one in months. The monthly service gives us total peace of mind.",
     location: "New Braunfels",
   },
   {
     name: "Amanda S.",
     review:
-      "I was terrified, but Strike Fast Snake Removal calmed me down and handled the situation perfectly. Very knowledgeable.",
+      "Our lawn has never looked better! The weed control program transformed our yard from an embarrassment to the best on the block.",
     location: "Canyon Lake",
   },
   {
     name: "Mark T.",
     review:
-      "Excellent service. Did a full property inspection and sealed up a few holes. Haven't seen a snake since.",
+      "We tried multiple pest companies before VetPestLawn. The difference is night and day — professional, thorough, and fairly priced.",
     location: "San Marcos",
   },
   {
     name: "Linda P.",
     review:
-      "Responsive, humane, and fairly priced. They clearly care about the animals just as much as keeping people safe.",
+      "The bundle deal is unbeatable. Pest control AND weed management for $75/month? Sign us up. Best investment for our property.",
     location: "Seguin",
   },
 ];
@@ -35,7 +35,7 @@ export function Testimonials() {
       className="py-24 px-6 md:px-12 text-white relative"
     >
       <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start mb-16 border-b border-neutral-800 pb-8">
+        <div className="flex flex-col md:flex-row justify-between items-start mb-16 border-b border-navy-700 pb-8">
           <div>
             <h2 className="text-4xl md:text-6xl font-serif tracking-tight mb-2">
               Client Reviews
@@ -52,10 +52,10 @@ export function Testimonials() {
 
           <div className="text-right mt-6 md:mt-0">
             <a
-              href="https://www.google.com/search?sca_esv=a0464d9551b247bc&rlz=1C5CHFA_enUS1044US1044&sxsrf=ANbL-n7rY2JkSczI0HATaVam1CTsARKeFA:1775585427417&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOQJUDrBwJSKdG3QUPJVmF5jz3AZxRXlpxhm98xvkI_5vct76twEGZkmsBSikL1u4BZdE6tNqDQEQx1TgQYgRmzxzf_A7QextRJG8ASIQ-G5FF55vXw%3D%3D&q=Strike+Fast+Snake+Removal+Reviews&sa=X&ved=2ahUKEwjGoK2Vq9yTAxVxnSYFHWcxFFYQ0bkNegQIRBAF&biw=3440&bih=1328&dpr=1#"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block border border-white/20 px-6 py-3 text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all"
+              className="inline-block border border-white/20 px-6 py-3 text-xs uppercase tracking-widest hover:bg-white hover:text-navy-950 transition-all"
             >
               Write a Review
             </a>
@@ -70,7 +70,7 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
               viewport={{ once: true }}
-              className="bg-neutral-900 border border-neutral-800 p-8 hover:border-white/20 transition-colors flex flex-col justify-between"
+              className="bg-navy-900 border border-navy-700 p-8 hover:border-usa-red/30 transition-colors flex flex-col justify-between"
             >
               <div>
                 <div className="flex gap-1 mb-6 text-yellow-500">
@@ -84,7 +84,7 @@ export function Testimonials() {
               </div>
               <div>
                 <p className="font-bold tracking-wide">{t.name}</p>
-                <p className="text-xs text-neutral-500 uppercase tracking-widest mt-1">
+                <p className="text-xs text-neutral-300 uppercase tracking-widest mt-1">
                   {t.location}
                 </p>
               </div>

@@ -1,40 +1,53 @@
 import { motion } from "framer-motion";
+import { Bug, Leaf, Shield, Zap } from "lucide-react";
 
 const services = [
   {
-    name: "Emergency Snake Removal",
-    price: "$150+",
-    description: "Rapid dispatch for snakes located inside or near your home.",
+    name: "Scorpion & Spider Treatments",
+    description:
+      "Targeted treatments to eliminate scorpions and spiders from your property.",
+    icon: Bug,
   },
   {
-    name: "Property Inspection",
-    price: "$95",
-    description: "Thorough assessment of your property for snakes and entry points.",
+    name: "Termite Control",
+    description:
+      "Comprehensive termite inspections and treatment plans to protect your home.",
+    icon: Shield,
   },
   {
-    name: "Preventative Sealing",
-    price: "Quote",
-    description: "Sealing cracks and holes to prevent wildlife from entering.",
+    name: "Lawn Grub Control",
+    description:
+      "Eliminate destructive grubs before they damage your lawn's root system.",
+    icon: Leaf,
   },
   {
-    name: "Attic & Crawlspace Checkout",
-    price: "$120",
-    description: "Detailed inspection of hard-to-reach areas.",
+    name: "Lawn Fungus Treatment",
+    description:
+      "Diagnose and treat lawn fungus to restore your yard's health and appearance.",
+    icon: Leaf,
   },
   {
-    name: "Humane Relocation",
-    price: "Inc.",
-    description: "All captured snakes are humanely relocated to safe habitats.",
+    name: "Wasp Treatment & Removal",
+    description:
+      "Safe removal of wasp nests and preventative treatments around your property.",
+    icon: Zap,
   },
   {
-    name: "Yard Treatment & Deterrent",
-    price: "$80",
-    description: "Application of snake repellents around problem areas.",
+    name: "Mosquito Control",
+    description:
+      "Reduce mosquito populations with barrier sprays and breeding site elimination.",
+    icon: Bug,
   },
   {
-    name: "Snake Identification",
-    price: "Free",
-    description: "Send us a photo and our experts will identify the snake.",
+    name: "Flea Treatments",
+    description: "Interior and exterior flea treatments for lasting relief.",
+    icon: Bug,
+  },
+  {
+    name: "Fertilization & Weed Control",
+    description:
+      "Pre-emergent and post-emergent applications to keep your lawn lush and weed-free.",
+    icon: Leaf,
   },
 ];
 
@@ -46,24 +59,31 @@ export function Services() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: false }}
-        className="max-w-4xl mx-auto"
+        className="max-w-5xl mx-auto"
       >
-        <h2 className="text-4xl md:text-5xl font-serif mb-16 text-center tracking-tight">
+        <h2 className="text-4xl md:text-5xl font-serif mb-4 text-center tracking-tight">
           Our Services
         </h2>
+        <p className="text-center text-neutral-300 mb-16 max-w-2xl mx-auto">
+          Comprehensive pest control and lawn care solutions tailored to Central
+          Texas properties.
+        </p>
 
-        <div className="divide-y divide-neutral-800 border-t border-b border-neutral-800">
-          {services.map((service) => (
-            <ServiceItem key={service.name} service={service} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {services.map((service, index) => (
+            <ServiceCard key={service.name} service={service} index={index} />
           ))}
         </div>
 
-        <div className="mt-12 text-center flex flex-col gap-6 items-center">
+        <div className="mt-16 text-center flex flex-col gap-6 items-center">
+          <p className="text-neutral-300 text-sm uppercase tracking-widest">
+            Pre-emergent & post-emergent applications available
+          </p>
           <a
-            href="tel:8303698777"
-            className="inline-block border border-white px-12 py-4 text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all"
+            href="tel:2109024580"
+            className="inline-block border border-usa-red text-usa-red px-12 py-4 text-sm uppercase tracking-widest hover:bg-usa-red hover:text-white transition-all"
           >
-            Call For Quote
+            Get a Free Quote
           </a>
         </div>
       </motion.div>
@@ -71,18 +91,34 @@ export function Services() {
   );
 }
 
-function ServiceItem({
+function ServiceCard({
   service,
+  index,
 }: {
-  service: { name: string; price: string; description: string };
+  service: { name: string; description: string; icon: any };
+  index: number;
 }) {
+  const Icon = service.icon;
   return (
-    <div className="py-6 flex justify-between items-baseline group hover:bg-white/5 transition-colors px-4 rounded-lg">
-      <div>
-        <h3 className="text-xl font-medium tracking-wide">{service.name}</h3>
-        <p className="text-sm text-neutral-500 mt-1">{service.description}</p>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.05, duration: 0.5 }}
+      viewport={{ once: true }}
+      className="group border border-navy-700 p-6 hover:border-usa-red/40 transition-all duration-300 hover:bg-usa-red/5 flex gap-4 items-start"
+    >
+      <div className="mt-1 p-2 border border-navy-700 group-hover:border-usa-red/40 transition-colors">
+        <Icon
+          size={20}
+          className="text-neutral-300 group-hover:text-usa-red transition-colors"
+        />
       </div>
-      <span className="text-xl font-light tabular-nums">{service.price}</span>
-    </div>
+      <div>
+        <h3 className="text-lg font-medium tracking-wide group-hover:text-usa-red-light transition-colors">
+          {service.name}
+        </h3>
+        <p className="text-sm text-neutral-300 mt-1">{service.description}</p>
+      </div>
+    </motion.div>
   );
 }

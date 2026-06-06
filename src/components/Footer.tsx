@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, Mail, Instagram, Facebook, Check } from "lucide-react";
+import { Phone, Mail, Instagram, Facebook, Check, User } from "lucide-react";
 
 export function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-neutral-950 text-white pt-24 pb-12 px-6 md:px-12 border-t border-neutral-900 relative z-10"
+      className="bg-navy-950 text-white pt-24 pb-12 px-6 md:px-12 border-t border-navy-800 relative z-10"
     >
       <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
         <div className="col-span-1 md:col-span-2">
@@ -16,34 +16,36 @@ export function Footer() {
               className="block hover:opacity-80 transition-opacity mb-2"
             >
               <img
-                src="/snake-logo.svg"
-                alt="Strike Fast Snake Removal"
+                src="/vetpestlawn-logo.svg"
+                alt="VetPestLawn"
                 className="h-10 md:h-12 w-auto"
               />
             </a>
-            Strike Fast Snake Removal
+            VetPestLawn
           </h2>
-          <p className="max-w-md text-neutral-500">
-            Providing professional, humane, and rapid snake removal and property
-            inspection services. Available for emergency dispatch.
+          <p className="max-w-md text-neutral-300">
+            Professional pest control and lawn care services for Central Texas
+            homeowners. Veteran-owned & operated. Monthly plans starting at
+            $45/month.
           </p>
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-widest mb-6 text-neutral-400">
+          <h3 className="text-sm font-bold uppercase tracking-widest mb-6 text-neutral-300">
             Contact
           </h3>
           <ul className="space-y-4">
-            <CopyableItem icon={Phone} value="(830) 369-8777" />
-            <CopyableItem icon={Mail} value="Jesse@strike-fast.com" />
+            <CopyableItem icon={User} value="Dave Rios" />
+            <CopyableItem icon={Phone} value="(210) 902-4580" />
+            <CopyableItem icon={Mail} value="david@vetpestlawn.com" />
           </ul>
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-widest mb-6 text-neutral-400">
+          <h3 className="text-sm font-bold uppercase tracking-widest mb-6 text-neutral-300">
             Service Areas
           </h3>
-          <ul className="space-y-2 text-neutral-300">
+          <ul className="space-y-2 text-slate-300">
             <li>New Braunfels</li>
             <li>Canyon Lake</li>
             <li>Seguin</li>
@@ -52,25 +54,24 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row justify-between items-center py-8 border-t border-neutral-900 text-sm text-neutral-600">
+      <div className="flex flex-col md:flex-row justify-between items-center py-8 border-t border-navy-800 text-sm text-navy-700">
         <p>
-          &copy; {new Date().getFullYear()} Strike Fast Snake Removal. All
-          rights reserved.
+          &copy; {new Date().getFullYear()} VetPestLawn. All rights reserved.
         </p>
         <div className="flex gap-6 mt-4 md:mt-0">
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href="https://www.instagram.com/strikefast_snake_removal/"
-            className="hover:text-white transition-colors"
+            href="#"
+            className="hover:text-usa-red transition-colors"
           >
             <Instagram size={20} />
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href="https://www.facebook.com/p/Strike-Fast-Snake-Removal-61575383790719/"
-            className="hover:text-white transition-colors"
+            href="#"
+            className="hover:text-usa-red transition-colors"
           >
             <Facebook size={20} />
           </a>
@@ -93,7 +94,7 @@ function CopyableItem({ icon: Icon, value }: { icon: any; value: string }) {
     <li className="relative w-fit flex items-center">
       <button
         onClick={handleCopy}
-        className="flex items-center gap-4 text-neutral-300 hover:text-white transition-colors font-sans group"
+        className="flex items-center gap-4 text-slate-300 hover:text-white transition-colors font-sans group"
       >
         <Icon size={20} className="shrink-0" />
         <span>{value}</span>
@@ -105,7 +106,7 @@ function CopyableItem({ icon: Icon, value }: { icon: any; value: string }) {
             initial={{ opacity: 0, x: 0 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="absolute left-full ml-4 flex items-center gap-1.5 bg-green-500/10 text-green-400 px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-widest border border-green-500/20 whitespace-nowrap pointer-events-none"
+            className="absolute left-full ml-4 flex items-center gap-1.5 bg-usa-red/10 text-usa-red px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-widest border border-usa-red/20 whitespace-nowrap pointer-events-none"
           >
             <Check size={12} /> Copied
           </motion.div>

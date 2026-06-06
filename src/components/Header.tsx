@@ -7,9 +7,9 @@ export function Header() {
 
   const navLinks = [
     { name: "Services", href: "#services" },
+    { name: "Pricing", href: "#pricing" },
     { name: "Reviews", href: "#testimonials" },
-    { name: "Philosophy", href: "#philosophy" },
-    { name: "Gallery", href: "#gallery" },
+    { name: "About", href: "#philosophy" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -18,8 +18,8 @@ export function Header() {
       <div className="flex justify-between items-center mix-blend-difference text-white relative z-50">
         <a href="#" className="block hover:opacity-80 transition-opacity">
           <img
-            src="/snake-logo.svg"
-            alt="Strike Fast Snake Removal"
+            src="/vetpestlawn-logo.svg"
+            alt="VetPestLawn"
             className="h-10 md:h-12 w-auto"
           />
         </a>
@@ -54,14 +54,14 @@ export function Header() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 bg-black flex flex-col items-center justify-center gap-8 text-2xl font-light z-40"
+            className="fixed inset-0 bg-navy-950 flex flex-col items-center justify-center gap-8 text-2xl font-light z-40"
           >
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="uppercase hover:text-gray-400 transition-colors text-white"
+                className="uppercase hover:text-usa-red transition-colors text-white"
               >
                 {link.name}
               </a>
