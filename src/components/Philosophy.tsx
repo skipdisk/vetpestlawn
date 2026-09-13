@@ -32,8 +32,8 @@ export function Philosophy() {
           VetPestLawn was founded by a veteran with a mission: deliver
           dependable pest control and lawn care that Central Texas families can
           count on. We bring the same discipline and attention to detail from
-          military service to every property we treat. Serving New Braunfels,
-          Canyon Lake, Seguin, and San Marcos with pride.
+          military service to every property we treat. Serving New Braunfels
+          and surrounding cities with pride.
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">

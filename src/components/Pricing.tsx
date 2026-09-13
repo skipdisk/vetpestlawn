@@ -3,50 +3,61 @@ import { Check, Star } from "lucide-react";
 
 const plans = [
   {
-    name: "Pest Control",
-    price: "$45",
-    period: "/month",
+    name: "General Pest Control",
+    price: "$75",
+    period: "per treatment",
     features: [
       "Scorpion & spider treatments",
-      "Termite monitoring",
+      "Termite inspections",
       "Wasp treatment & removal",
-      "Mosquito control",
-      "Flea treatments",
-      "Quarterly inspections",
+      "Interior & exterior application",
+      "One-time or as-needed",
     ],
-    cta: "Get Started",
+    cta: "Book a Treatment",
     highlighted: false,
   },
   {
-    name: "Complete Protection",
-    price: "$75",
-    period: "/month",
-    badge: "Best Value — Save $15/mo",
+    name: "Flea & Mosquito",
+    price: "$85",
+    period: "per treatment",
     features: [
-      "Everything in Pest Control",
-      "Everything in Weed Control",
-      "Lawn grub control",
-      "Lawn fungus treatment",
-      "Priority scheduling",
-      "Seasonal adjustments included",
+      "Interior & exterior flea treatments",
+      "Mosquito barrier spray",
+      "Breeding site elimination",
+      "Yard perimeter coverage",
+      "One-time or as-needed",
     ],
-    cta: "Get the Bundle",
-    highlighted: true,
+    cta: "Book a Treatment",
+    highlighted: false,
   },
   {
-    name: "Weed Control",
-    price: "$45",
-    period: "/month",
+    name: "Weed Treatment",
+    price: "$45+",
+    period: "starting at",
     features: [
-      "Fertilization program",
       "Pre-emergent applications",
       "Post-emergent applications",
       "Weed identification",
       "Lawn health assessment",
-      "Seasonal treatments",
+      "Priced by lawn size",
     ],
-    cta: "Get Started",
+    cta: "Get a Quote",
     highlighted: false,
+  },
+  {
+    name: "Monthly Complete",
+    price: "$75",
+    period: "/month",
+    badge: "Best Package Deal",
+    features: [
+      "Everything in Pest Control",
+      "Everything in Weed Treatment",
+      "Fertilization program",
+      "Scheduled monthly service",
+      "No long-term contract",
+    ],
+    cta: "Get the Bundle",
+    highlighted: true,
   },
 ];
 
@@ -61,7 +72,7 @@ export function Pricing() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: false }}
-        className="max-w-5xl mx-auto"
+        className="max-w-6xl mx-auto"
       >
         <h2 className="text-4xl md:text-5xl font-serif mb-4 text-center tracking-tight">
           Simple, Transparent Pricing
@@ -71,7 +82,7 @@ export function Pricing() {
           your home and lawn.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
@@ -79,9 +90,9 @@ export function Pricing() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
               viewport={{ once: true }}
-              className={`relative border p-8 flex flex-col transition-all duration-300 ${
+              className={`relative border p-6 flex flex-col transition-all duration-300 ${
                 plan.highlighted
-                  ? "border-usa-red/60 bg-usa-red/5 scale-[1.02] md:scale-105"
+                  ? "border-usa-red/60 bg-usa-red/5 scale-[1.02] lg:scale-[1.04]"
                   : "border-navy-700 hover:border-navy-600"
               }`}
             >
@@ -96,7 +107,7 @@ export function Pricing() {
                   {plan.name}
                 </h3>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-5xl font-extrabold tracking-tight">
+                  <span className="text-4xl font-extrabold tracking-tight">
                     {plan.price}
                   </span>
                   <span className="text-neutral-300 text-sm">
@@ -136,7 +147,7 @@ export function Pricing() {
           ))}
         </div>
 
-        <p className="text-center text-navy-700 text-xs mt-8 uppercase tracking-widest">
+        <p className="text-center text-neutral-400 text-xs mt-8 uppercase tracking-widest">
           All plans include free initial consultation
         </p>
       </motion.div>

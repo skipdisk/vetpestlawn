@@ -11,7 +11,10 @@ export function Hero() {
   });
 
   return (
-    <section className="relative min-h-screen w-full text-white flex flex-col md:flex-row overflow-hidden">
+    <section
+      ref={containerRef}
+      className="relative min-h-screen w-full text-white flex flex-col md:flex-row overflow-hidden"
+    >
       {/* Left Content */}
       <div className="w-full md:w-1/2 flex flex-col justify-center px-6 md:px-12 2xl:px-24 pt-32 md:pt-0 relative z-20">
         <div className="max-w-xl md:max-w-2xl 2xl:max-w-4xl">
@@ -29,7 +32,7 @@ export function Hero() {
           </motion.h1>
 
           <div className="mt-8 text-neutral-300 max-w-sm text-sm md:text-base uppercase tracking-widest border-l-2 border-usa-red/60 pl-4 py-2 min-h-[80px]">
-            <p className="font-light">
+            <div className="font-light">
               <strong className="font-bold text-white uppercase tracking-wider block mb-2">
                 Weed & Pest Control
               </strong>
@@ -37,7 +40,7 @@ export function Hero() {
                 lines={["Protect Your Home.", "Perfect Your Lawn."]}
                 delay={1.0}
               />{" "}
-            </p>
+            </div>
           </div>
 
           {/* Quick value props */}
@@ -87,9 +90,7 @@ export function Hero() {
 
       <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/4 h-[0.5px] bg-usa-red/20 hidden md:block"></div>
       <div className="w-full text-xs text-center text-neutral-300 uppercase tracking-widest z-30 pointer-events-none relative mt-24 pb-8 md:pb-0 md:mt-0 md:absolute md:bottom-12 md:left-0">
-        Serving New Braunfels, Canyon Lake,
-        <br />
-        Seguin, & San Marcos
+        Serving New Braunfels & Surrounding Cities
       </div>
     </section>
   );

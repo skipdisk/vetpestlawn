@@ -26,7 +26,7 @@ export function Footer() {
           <p className="max-w-md text-neutral-300">
             Professional pest control and lawn care services for Central Texas
             homeowners. Veteran-owned & operated. Monthly plans starting at
-            $45/month.
+            $75/month.
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export function Footer() {
           <ul className="space-y-4">
             <CopyableItem icon={User} value="Dave Rios" />
             <CopyableItem icon={Phone} value="(210) 902-4580" />
-            <CopyableItem icon={Mail} value="david@vetpestlawn.com" />
+            <CopyableItem icon={Mail} value="drumsrio@yahoo.com" />
           </ul>
         </div>
 
@@ -45,16 +45,11 @@ export function Footer() {
           <h3 className="text-sm font-bold uppercase tracking-widest mb-6 text-neutral-300">
             Service Areas
           </h3>
-          <ul className="space-y-2 text-slate-300">
-            <li>New Braunfels</li>
-            <li>Canyon Lake</li>
-            <li>Seguin</li>
-            <li>San Marcos</li>
-          </ul>
+          <p className="text-slate-300">New Braunfels &amp; surrounding cities</p>
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row justify-between items-center py-8 border-t border-navy-800 text-sm text-navy-700">
+      <div className="flex flex-col md:flex-row justify-between items-center py-8 border-t border-navy-800 text-sm text-neutral-400">
         <p>
           &copy; {new Date().getFullYear()} VetPestLawn. All rights reserved.
         </p>

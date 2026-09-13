@@ -19,6 +19,7 @@ function App() {
         <Pricing />
         <Testimonials />
         <Philosophy />
+        <Gallery />
       </main>
       <Footer />
     </div>
